@@ -663,6 +663,10 @@ const compareSet = [product, ...related.slice(0, 3)]
 							<label for="rfq-email" class="text-[11px] font-bold text-gray-300 uppercase tracking-widest ml-1">Business Email</label>
 							<input id="rfq-email" type="email" name="email" required style="text-transform:none" class="w-full bg-white/[0.03] border border-white/10 p-6 focus:border-gold outline-none text-base text-white tracking-widest placeholder:text-gray-700" placeholder="you@company.com">
 						</div>
+						<div class="space-y-4">
+							<label for="rfq-qty" class="text-[11px] font-bold text-gray-300 uppercase tracking-widest ml-1">Order quantity</label>
+							<input id="rfq-qty" type="text" name="quantity" style="text-transform:none" class="w-full bg-white/[0.03] border border-white/10 p-6 focus:border-gold outline-none text-base text-white tracking-widest placeholder:text-gray-700" placeholder="e.g. 500 pcs">
+						</div>
 						<div class="col-span-full space-y-4">
 							<label for="rfq-message" class="text-[11px] font-bold text-gray-300 uppercase tracking-widest ml-1">What you need</label>
 							<textarea id="rfq-message" name="message" rows="5" required style="text-transform:none" class="w-full bg-white/[0.03] border border-white/10 p-6 focus:border-gold outline-none text-base text-white tracking-widest leading-relaxed placeholder:text-gray-700" placeholder={`Item ${product.id}: target quantity, branding, destination port...`}></textarea>

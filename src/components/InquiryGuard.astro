@@ -81,6 +81,11 @@
       if (form.getAttribute("data-inq") === "1") return;
       form.setAttribute("data-inq", "1");
 
+      // Mandatory only when this script runs. With JS off the native submit is
+      // the fallback path and must not be blocked by a field it cannot validate.
+      var qtyField = form.querySelector('[name="quantity"]');
+      if (qtyField) qtyField.required = true;
+
       var btn = form.querySelector('button[type="submit"]');
       var box = document.createElement("div");
       box.className = "pt-1";
