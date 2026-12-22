@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { blogPosting, blogBreadcrumb } from '../../lib/schema';
+
+const post = blogPosting({
+  slug: 'importing-toys-into-us',
+  title: 'Importing Toys into the US: CPSIA, CPC and What the Paperwork Really Is',
+  description:
+    'A buyer-side explanation of US toy compliance: who needs a Children\'s Product Certificate, what has to be on it, where ASTM F963 and the small-parts rule fit, and the questions to put to a factory.',
+  date: '2026-12-22',
+  category: 'Import Compliance',
+  image: '/images/products/TF211082.webp',
+});
+
+const faqs = [
+  {
+    q: 'What is a Children\'s Product Certificate (CPC)?',
+    a: 'It is a document the manufacturer or importer issues, certifying that a children\'s product has been tested and meets the applicable US rules. It is not issued by a lab — the lab produces the test report, and the certificate is built from that report. It has to be furnished on request to CPSC and to customs, and it must be accurate.',
+  },
+  {
+    q: 'Who needs a CPC — the factory or the importer?',
+    a: 'Both are involved, but the legal responsibility sits with the manufacturer or importer placing the product on the US market. In practice the factory supplies the test report and the product details, and the importer issues the certificate. A factory that offers to "handle the CPC" should be asked exactly who signs it and under whose name.',
+  },
+  {
+    q: 'Does every toy need ASTM F963 testing?',
+    a: 'ASTM F963 is the mandatory toy safety standard for toys intended for children under 14. A product that falls inside that definition needs to be tested to it. Toys for older children, or products that are not toys, fall under different rules — which is why the age grading is the first thing to settle, not the last.',
+  },
+  {
+    q: 'Is a test report the same thing as a certificate?',
+    a: 'No. The report is the lab\'s record of what was tested and what was found. The certificate is a one-page statement that references the report and the rule. Customs and CPSC can ask for either, and a supplier who sends only one of them has sent half the paperwork.',
+  },
+  {
+    q: 'How long does the paperwork take?',
+    a: 'Testing is the long pole: a lab needs samples and time, and a failure means a re-test. That is why compliance should start before the production run, not after the container is booked. Ask the factory for the current report status for the exact item number at quotation stage.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout
+  title="Importing Toys into the US: CPSIA, CPC and the Paperwork"
+  description={post.description}
+  keywords="importing toys into US, CPSIA toy compliance, children's product certificate, ASTM F963, CPC toy import"
+  jsonLd={[post, blogBreadcrumb(post.title, 'importing-toys-into-us'), faqSchema]}
+>
+  <nav class="bg-dark/95 border-b border-white/5 py-6 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-8 flex items-center justify-between">
+      <a href="/" class="text-xl font-display font-extrabold tracking-tighter hover:text-gold transition">
+        TOY<span class="text-gold">FACTORY</span>
+      </a>
+      <a href="/blog" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 hover:text-white transition flex items-center gap-2">
+        <span>&larr;</span> BACK TO BLOG
+      </a>
+    </div>
+  </nav>
+
+  <article class="py-24 md:py-32 px-8 bg-[#0A0A0F] min-h-screen">
+    <div class="max-w-[1100px] mx-auto">
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="bg-gold/10 text-gold text-[8px] font-bold px-2 py-0.5 uppercase tracking-widest border border-gold/20">Import Compliance</span>
+          <span class="text-gray-600 text-[10px] uppercase tracking-widest">2026-12-22 · 7 min read</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-display font-extrabold text-white leading-[1.05] mb-8 tracking-tight">
+          Importing toys into the US: CPSIA, CPC and what the paperwork really is
+        </h1>
+        <p class="text-gray-400 text-lg leading-[1.8] max-w-3xl">
+          Most first-time importers think compliance is a certificate the factory sends. It is not. It is a chain: age
+          grading, the right standard, a test report from an accepted lab, and a certificate the importer issues. Miss
+          one link and the container waits.
+        </p>
+      </div>
+
+      <div class="space-y-10 text-gray-400 leading-[1.9]">
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Step one: is it a children&rsquo;s product?</h2>
+          <p>
+            US rules turn on who the product is for. A children&rsquo;s product is one designed or intended primarily for
+            children twelve years old or younger. Toys for that age band fall under the children&rsquo;s product rules;
+            a collectible aimed at adults does not, even if it looks like a toy.
+          </p>
+          <p>
+            That is why age grading is the first question, not the last. It decides which standard applies, which tests
+            are needed, and what has to be printed on the packaging. A supplier who cannot tell you the age grading for
+            an item number is not ready to quote it for the US market.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Step two: which standard applies</h2>
+          <p>
+            For toys intended for children under 14, <span class="text-white">ASTM F963</span> is the mandatory toy
+            safety standard in the US. It covers mechanical and physical hazards, flammability, and heavy metals in
+            accessible parts, among other things.
+          </p>
+          <p>
+            Separately, the <span class="text-white">CPSIA</span> sets chemical limits &mdash; lead in paint and in
+            substrate, and phthalates in children&rsquo;s toys &mdash; and requires third-party testing for those limits.
+            A product can pass one and fail the other; they are not interchangeable, and the lab report should say which
+            rule each result speaks to.
+          </p>
+          <p>
+            For toys aimed at children under three, the <span class="text-white">small parts</span> rule applies: the toy
+            must not present a choking hazard from small components. This is a design constraint as much as a testing
+            one, and it is worth settling before the mould is cut rather than after.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Step three: the test report</h2>
+          <p>
+            Third-party testing has to be done by a CPSC-accepted laboratory. The report names the product, the model,
+            the standard and the results. It belongs to a specific product &mdash; not to a factory, and not to a
+            catalogue.
+          </p>
+          <p>
+            That has a practical consequence: if you change the material, the colourway or a component, ask whether the
+            report still describes what you are buying. A report for a previous version is the most common reason a
+            shipment is held.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Step four: the CPC</h2>
+          <p>
+            The Children&rsquo;s Product Certificate is issued by the manufacturer or importer, not by the lab. It is a
+            short statement that identifies the product, the rule it is certified against, the lab that tested it, and
+            the date and place of manufacture. It has to be furnished on request to CPSC and to customs.
+          </p>
+          <p>
+            In practice the factory supplies the report and the product details, and the importer issues and signs the
+            certificate. If a supplier offers to &ldquo;handle the CPC&rdquo;, ask who signs it and under whose name
+            &mdash; the answer tells you whether they understand the rule.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Step five: the tracking label</h2>
+          <p>
+            Children&rsquo;s products carry a permanent tracking label that lets a recall be traced to a production run:
+            who made it, where, and when. It goes on the product or its packaging and stays readable for the life of the
+            item.
+          </p>
+          <p>
+            This is a factory-side task, but the importer has to specify it. A carton marked with a date code but no
+            batch reference is not a tracking label.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">What to ask the factory, in writing</h2>
+          <p>
+            <span class="text-white">For this item number:</span> what is the age grading, and where is it printed?
+            Which standard does the current report cover, and what date is on it? Which lab issued it? Can you send the
+            report as a PDF?
+          </p>
+          <p>
+            <span class="text-white">For a change:</span> if we change the colour, the packaging or a component, does the
+            report still apply, or does it need a re-test?
+          </p>
+          <p>
+            <span class="text-white">For the label:</span> can you print the tracking label to our specification, and
+            what does the batch code look like?
+          </p>
+          <p>
+            A factory that answers these three questions in writing is easier to work with than one that answers
+            &ldquo;yes, we have certificates&rdquo;. Vague assurance is not a document.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-display font-bold text-white mb-4 tracking-tight">Where this leaves our own catalogue</h2>
+          <p>
+            Product-level testing is issued per model and per destination market. We do not claim a certificate for the
+            catalogue as a whole; we tell you what exists for the exact item number and country you are asking about.
+            The factory figures on this site come from an on-site SGS assessment, and the product data comes from the
+            same records used to quote.
+          </p>
+          <p>
+            This article is a buyer&rsquo;s overview, not legal advice. Confirm the current requirements with your lab
+            and your customs broker before you commit &mdash; the rules and their enforcement change.
+          </p>
+        </section>
+      </div>
+
+      <div class="mt-16 border-t border-white/10 pt-12">
+        <h2 class="text-2xl font-display font-bold text-white mb-8 tracking-tight">US import questions</h2>
+        <div class="space-y-8">
+          {faqs.map((f) => (
+            <div>
+              <h3 class="text-white text-lg font-bold mb-3 tracking-tight">{f.q}</h3>
+              <p class="text-gray-400 leading-[1.9]">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-[#0F0F14] border border-white/5 p-8 mt-16">
+        <span class="text-gold font-bold text-[9px] uppercase tracking-[0.4em] block mb-4">Next step</span>
+        <p class="text-gray-300 leading-[1.9] mb-6">
+          Tell us the item number and the US market. The reply states what documentation exists for that model rather
+          than sending a generic pack.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/industries/online-sellers" class="bg-gold text-dark font-black px-8 py-4 uppercase tracking-[0.3em] text-[10px] hover:bg-white transition">For online sellers</a>
+          <a href="/blog/verify-china-toy-factory" class="border border-white/15 text-white font-black px-8 py-4 uppercase tracking-[0.3em] text-[10px] hover:border-gold hover:text-gold transition">Verify a factory</a>
+          <a href="/factory" class="border border-white/15 text-white font-black px-8 py-4 uppercase tracking-[0.3em] text-[10px] hover:border-gold hover:text-gold transition">Inside the factory</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

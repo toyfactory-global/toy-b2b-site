@@ -220,6 +220,13 @@ export const industries: Industry[] = [
           'If you supply a catalogue, tell us which models you intend to keep in print and we will quote them as a repeating line rather than as a one-off shipment.',
         ],
       },
+      {
+        h2: 'Wholesale toy sets for classrooms: what the order actually looks like',
+        p: [
+          'A classroom order is rarely one toy for one child. It is a quantity that has to stretch across several groups, which means the carton count — not the piece count — is the number the buyer plans with. A carton of 60 is a usable classroom quantity; a carton of 12 is not, whatever the unit price says.',
+          'The second question is whether the set has to be identical for every child. Mixed cartons across two or three models often work better than one model at high volume, because it gives the teacher variety without increasing the total spend. The packing dataset lists pieces per carton for every model so the mix can be sized before it is ordered.',
+        ],
+      },
     ],
     faqs: [
       {

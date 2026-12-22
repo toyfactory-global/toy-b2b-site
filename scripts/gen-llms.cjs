@@ -27,6 +27,7 @@ const CAT_BLURB = {
 };
 
 const GUIDES = [
+  ['importing-toys-into-us', 'Importing Toys into the US: CPSIA, CPC and What the Paperwork Really Is', '2026-12-22'],
   ['battery-toys-shipping', 'Shipping Battery Toys: UN38.3, MSDS and What the Forwarder Needs', '2026-11-21'],
   ['amazon-fba-toy-packaging', 'FBA Toys: The Packaging Decisions That Decide Your Landed Cost', '2026-11-21'],
   ['aql-inspection-toys', 'AQL Inspection for Toys: How Many Pieces Actually Get Checked', '2026-11-21'],

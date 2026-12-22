@@ -64,9 +64,17 @@ export const categoryContent: Record<string, { sections: CategorySection[]; faqs
           'Power format also differs between models. Battery and plug-in units reach different markets and need different packaging. Confirm the power specification for the exact item number in writing rather than inferring it from a photo.',
         ],
       },
+      {
+        h2: 'Bulk bubble guns: what the term means in a quote',
+        paras: [
+          'A buyer asking for bulk bubble guns usually means one of two things: the multi-hole electric guns sold to event operators and rental companies, or the whole automatic bubble machine range bought by the carton. The quote looks the same but the cartons do not — a gun that ships 48 to a carton and a garden lamp that ships 36 to a carton land in very different freight brackets.',
+          'So ask for the carton count first and the piece count second. Bulk pricing is volume pricing on a specific model, and the volume is expressed in cartons because that is the unit the factory actually builds.',
+        ],
+      },
     ],
     faqs: [
       { q: 'What is the MOQ for wholesale bubble machines?', a: 'Between 72 and 720 pieces depending on the model, set by the carton. Expressed in cartons the minimums range from 2 to 20, which is the figure to use when planning storage or a container.' },
+      { q: 'What does bulk bubble gun pricing mean?', a: 'It means the unit price at the volume you actually order, not a discount code. The published price is the first tier; at the minimum of a high-volume model the figure is quoted per order, because a 720-piece run and a 72-piece run are not the same production problem.' },
       { q: 'Which bubble machine is cheapest to start with?', a: 'Not the one with the lowest unit price. The lowest-priced model has a high minimum, so the cash needed to enter is several times that of a mid-priced model with a smaller minimum. Compare MOQ × unit price, not unit price alone.' },
       { q: 'Is bubble fluid included with the machine?', a: 'It depends on the model — tank-fed units are built around standard bubble fluid, but whether fluid ships in the box and in what volume is confirmed per item number. Ask before you build a retail bundle around it.' },
       { q: 'How many bubble machines fit in a container?', a: 'Cartons per 20GP range from about 100 to 245 across these ten models, depending on carton volume. Multiply by pieces per carton for the piece count; the figure assumes 28 CBM of usable space.' },
@@ -95,6 +103,13 @@ export const categoryContent: Record<string, { sections: CategorySection[]; faqs
         paras: [
           'Age grading, small-part warnings and test reports are properties of a specific model and a specific destination market. Where the supplier artwork prints an age, the product page shows it; where it does not, the page stays silent rather than inventing a figure.',
           'For a school or catalogue order, send the item number and the destination country. The reply states the age marking and what documentation exists for that combination, in writing, before you commit.',
+        ],
+      },
+      {
+        h2: 'Wholesale learning toys: what to check before a school order',
+        paras: [
+          'Wholesale learning toys move on a different clock from retail toys. A school or catalogue buyer works to a term date and a budget line, not to a shelf date, and needs the item to still be available when the reorder comes. That makes three things matter more than unit price: the item number staying the same, the carton fitting the storage room, and the age marking being printed rather than implied.',
+          'A practical way to compare suppliers is to ask each one for the same three figures on the same model — MOQ in cartons, CBM per carton, and the lead time from order confirmation. The answers that come back without hesitation are usually the ones that hold up in production.',
         ],
       },
     ],
