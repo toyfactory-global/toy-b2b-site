@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import products from '../../data/products.json';
 import { collectionPage, categoryBreadcrumb } from '../../lib/schema';
+import { categoryContent } from '../../data/category-content';
 
 export function getStaticPaths() {
   const categories = [...new Set(products.map(p => p.category))];
@@ -37,11 +38,11 @@ const catIntro = {
   'Track Toys': [
     'Track toys are sold by piece count and by track type, not as one SKU. This collection covers four distinct constructions: 3D stereo tracks (121-piece and luxury variants), magnetic levitation and 126-piece magnetic track cars, dinosaur storage tracks that bundle alloy or pull-back cars, and electric train track sets at 150 and 231 pieces.',
     'Buyers usually pick two or three constructions rather than one, because the same retail shelf can carry a low entry price point and a premium gift box without cannibalising sales. Carton volume matters more than unit price here — the 231-piece electric train set and the 35-piece orbital levitation car sit in very different freight brackets.',
-    'All models in this category are quoted FOB Yantian or Shantou, with OEM box artwork and instruction translation available on standard MOQ. Ask for the carton CBM before you size a mixed container.',
+    'All models in this category are quoted FOB Shantou or Yantian, and OEM box artwork is quoted with the order. Ask for the carton CBM before you size a mixed container.',
   ],
   'Bubble Toys': [
     'This is the widest price spread on the site — from a 1.58 USD 8-hole automatic machine to a 6.67 USD standing seven-colour unit — because the category splits into two buying intents: high-volume giveaway stock and event-grade machines that run continuously.',
-    'The ten models fall into four groups: industrial garden-lamp machines built for outdoor continuous use, multi-hole electric bubble guns for event and rental operators, tank-fed automatic machines that ship with bubble water, and novelty shapes (dinosaur egg, rocket thruster, magic wand, sunflower) that sell on shelf appeal rather than output volume.',
+    'The ten models fall into four groups: industrial garden-lamp machines built for outdoor continuous use, multi-hole electric bubble guns for event and rental operators, tank-fed automatic machines, and novelty shapes (dinosaur egg, rocket thruster, magic wand, sunflower) that sell on shelf appeal rather than output volume.',
     'Consumable compatibility is the detail buyers ask about most: tank-fed units are built around standard bubble fluid, so refill supply has to be arranged alongside the toy order. Confirm fluid volume per unit before you price a retail bundle.',
   ],
   'Educational Toys': [
@@ -57,17 +58,18 @@ const catIntro = {
 };
 
 const intros = catIntro[category] || [];
+const content = categoryContent[category] || { sections: [], faqs: [] };
 
 /* Guides surfaced on the category page. The comparison page is data-driven, so
    it only exists for water guns; the category guide exists for every category. */
 const CATEGORY_GUIDES = {
-  'Bubble Toys': [{ slug: 'bubble-machine-buyer-guide', title: "How to Choose the Right Bubble Machine: A Wholesale Buyer's Guide", note: 'format, output and packaging compared.' }],
+  'Bubble Toys': [{ slug: 'bubble-machine-buyer-guide', title: 'Bubble Machine Wholesale Guide: Ten Models Compared on Cartons', note: 'format, output and packaging compared.' }],
   'Water Guns': [
     { slug: 'water-gun-models-compared', title: 'All 15 Water Guns Compared by Price, MOQ and Container Load', note: 'the comparison table a buyer would build by hand.' },
-    { slug: 'water-gun-wholesale-guide', title: 'Electric Water Gun Wholesale Guide 2026', note: 'how the range is specified and shipped.' },
+    { slug: 'water-gun-wholesale-guide', title: 'Water Gun Wholesale: Building a Summer Range Without Dead Stock', note: 'how the range is specified and shipped.' },
   ],
-  'Track Toys': [{ slug: 'track-car-wholesale-guide', title: 'Track Car Toys Wholesale Guide 2026', note: '3D, magnetic and dinosaur sets compared.' }],
-  'Educational Toys': [{ slug: 'stem-toys-import-guide', title: 'STEM Toys Import Guide 2026', note: 'what distributors need to know.' }],
+  'Track Toys': [{ slug: 'track-car-wholesale-guide', title: 'Track Car Toys Wholesale Guide: Nine Models, Real Carton Data', note: '3D, magnetic and dinosaur sets compared.' }],
+  'Educational Toys': [{ slug: 'stem-toys-import-guide', title: 'Educational Toys Wholesale: Seven Models and the Freight Maths', note: 'what distributors need to know.' }],
 };
 const guides = CATEGORY_GUIDES[category] || [];
 
@@ -94,6 +96,17 @@ const jsonLd = [
     products: catProducts.map((p) => ({ id: p.id, name: p.name, image: p.images[0] })),
   }),
   categoryBreadcrumb(meta.title, slug),
+  ...(content.faqs.length > 0
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }]
+    : []),
 ];
 ---
 
@@ -144,7 +157,7 @@ const jsonLd = [
         </div>
         <div class="bg-[#0A0A0F] px-6 py-5">
           <dt class="text-[8px] uppercase tracking-[0.3em] text-gray-600 mb-1">Port of Loading</dt>
-          <dd class="text-xl font-display font-extrabold text-white">Yantian</dd>
+          <dd class="text-xl font-display font-extrabold text-white">Shantou / Yantian</dd>
         </div>
       </dl>
 
@@ -152,6 +165,21 @@ const jsonLd = [
         <div class="max-w-3xl mb-16 space-y-5">
           {intros.map((para) => (
             <p class="text-gray-400 text-base leading-[1.9]">{para}</p>
+          ))}
+        </div>
+      )}
+
+      {content.sections.length > 0 && (
+        <div class="max-w-3xl mb-16 space-y-12">
+          {content.sections.map((s) => (
+            <section>
+              <h2 class="text-2xl md:text-3xl font-display font-extrabold text-white uppercase italic tracking-tight mb-5">{s.h2}</h2>
+              <div class="space-y-5">
+                {s.paras.map((para) => (
+                  <p class="text-gray-400 text-base leading-[1.9]">{para}</p>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}
@@ -205,7 +233,7 @@ const jsonLd = [
                   </div>
                   <div>
                     <div class="text-[8px] uppercase text-gray-600 tracking-widest mb-0.5">Lead Time</div>
-                    <div class="text-[10px] font-bold text-gray-300">10-35 Days</div>
+                    <div class="text-[10px] font-bold text-gray-300">20 Days Avg</div>
                   </div>
                 </div>
                 <div class="flex justify-between items-end">
@@ -220,6 +248,20 @@ const jsonLd = [
           </a>
         ))}
       </div>
+
+      {content.faqs.length > 0 && (
+        <div class="max-w-3xl mt-24 border-t border-white/10 pt-12">
+          <h2 class="text-2xl md:text-3xl font-display font-extrabold text-white uppercase italic tracking-tight mb-8">{meta.title} &mdash; buyer questions</h2>
+          <div class="space-y-8">
+            {content.faqs.map((f) => (
+              <div>
+                <h3 class="text-white text-lg font-bold mb-3 tracking-tight">{f.q}</h3>
+                <p class="text-gray-400 leading-[1.9]">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div class="mt-20 text-center">
         <a href="/#rfq" class="inline-block bg-gold text-dark px-14 py-6 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white transition-all">
